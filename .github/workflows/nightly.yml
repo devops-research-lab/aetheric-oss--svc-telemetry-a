@@ -1,36 +1,25 @@
-## DO NOT EDIT!
-# This file was provisioned by OpenTofu
-# File origin: https://github.com/aetheric-oss/tofu-github/tree/main/src/modules/vars/templates/rust/all/.github/workflows/nightly.yml
-
-on:
-  schedule:
-    - cron: '0 4 * * *' # run at 4 AM UTC
-
 name: Nightly Build
-
 env:
   TERM: xterm
-
 jobs:
-  # Will catch broken dependencies
   build_and_test_debug:
     name: Build & Test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: develop
-      - name: Build
-        run: make rust-build
-      - name: Test
-        run: make rust-test
-
-  # Check if any URLs no longer work
+    - uses: actions/checkout@v4
+      with:
+        ref: develop
+    - name: Build
+      run: make rust-build
+    - name: Test
+      run: make rust-test
   md-test:
     name: Markdown Broken Link Checker
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: develop
-      - run: make md-test-links
+    - uses: actions/checkout@v4
+      with:
+        ref: develop
+    - run: make md-test-links
+'on':
+  workflow_dispatch: null
